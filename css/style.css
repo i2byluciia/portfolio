@@ -569,6 +569,16 @@ html[data-theme="dark"] .theme-toggle .bulb-rays {
     max-width: 600px;
 }
 
+/* Qué hago, en una línea: discreta, debajo de la firma */
+#home p.home-role {
+    font-family: var(--font-code);
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    line-height: 1.6;
+    max-width: none;
+    color: var(--text-muted);
+}
+
 
 /* =========================================================
    TEXTOS, FOTOS Y COMPONENTES COMPARTIDOS
@@ -637,6 +647,27 @@ html[data-theme="dark"] .theme-toggle .bulb-rays {
 }
 
 
+/* ---------- Nota manuscrita al final de cada texto ---------- */
+
+/* Una frase corta en Caveat, como apuntada a lápiz en el margen:
+   rompe el bloque de texto y deja la idea principal a la vista. */
+.hand-note {
+    font-family: var(--font-note);
+    font-size: 28px;
+    line-height: 1.25;
+    color: var(--accent-display, var(--accent, var(--accent-light)));
+    transform: rotate(-1.5deg);
+    transform-origin: left center;
+}
+
+.about-text .hand-note,
+.light-text .hand-note,
+.logic-text .hand-note,
+.create-text .hand-note {
+    margin-top: 0.9em;
+}
+
+
 /* ---------- Fotos con marco ---------- */
 
 .about-img,
@@ -696,28 +727,6 @@ html[data-theme="dark"] .theme-toggle .bulb-rays {
 .logic-process span:not(:last-child)::after {
     content: "→";
     margin-left: 40px;
-}
-
-
-/* ---------- Segunda imagen ---------- */
-
-.light-img-2,
-.logic-img-2 {
-    display: flex;
-    justify-content: center;
-    margin-top: 20px;
-    width: 100%;
-}
-
-.light-img-2 img,
-.logic-img-2 img {
-    width: 1000px;
-    max-width: 100%;
-    aspect-ratio: 16 / 9;
-    min-height: 280px;
-    object-fit: cover;
-    border: 2px solid var(--frame);
-    background-color: var(--surface);
 }
 
 
@@ -1224,6 +1233,52 @@ html[data-theme="dark"] .theme-toggle .bulb-rays {
 .contact-links a:focus-visible span {
     opacity: 1;
     transform: translateY(0);
+}
+
+
+/* =========================
+   CV
+   ========================= */
+
+.contact-cv {
+    margin-top: 44px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+}
+
+/* Píldora de vidrio, a juego con tarjetas y flechas */
+.cv-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 24px;
+    border: 1px solid var(--card-border-hover);
+    border-radius: 999px;
+    background-color: var(--card-bg);
+    -webkit-backdrop-filter: var(--card-blur);
+    backdrop-filter: var(--card-blur);
+    box-shadow: var(--card-shadow);
+    font-family: var(--font-code);
+    font-size: 0.85rem;
+    color: var(--text);
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.cv-button svg {
+    width: 20px;
+    height: 20px;
+}
+
+.cv-button:hover,
+.cv-button:focus-visible {
+    transform: translateY(-3px);
+    border-color: var(--accent-light);
+    box-shadow: var(--card-shadow-hover);
 }
 
 
@@ -1761,13 +1816,11 @@ img {
     background: linear-gradient(135deg, var(--line), var(--placeholder));
 }
 
-.light-img img,
-.light-img-2 img {
+.light-img img {
     background: linear-gradient(135deg, rgba(232, 131, 0, 0.12), rgba(255, 196, 81, 0.25));
 }
 
-.logic-img img,
-.logic-img-2 img {
+.logic-img img {
     background: linear-gradient(135deg, rgba(81, 69, 117, 0.12), rgba(167, 157, 218, 0.25));
 }
 
@@ -1892,6 +1945,14 @@ img {
 
 @media (max-width: 700px) {
 
+    .hand-note {
+        font-size: 24px;
+    }
+
+    #home p.home-role {
+        font-size: 13px;
+    }
+
     header {
         height: 70px;
         padding: 0 20px;
@@ -2011,17 +2072,6 @@ img {
     .light-process,
     .logic-process {
         font-size: 30px;
-    }
-
-    .light-img-2,
-    .logic-img-2 {
-        margin-top: 30px;
-    }
-
-    .light-img-2 img,
-    .logic-img-2 img {
-        width: 100%;
-        max-width: 100%;
     }
 
     .light-works,
