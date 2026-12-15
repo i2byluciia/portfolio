@@ -2886,3 +2886,9 @@ html:not([data-theme="dark"]) img.cover-dark,
 html[data-theme="dark"] img.cover-light {
     display: none;
 }
+
+/* Recuadro de herramientas de Logic centrado en la sección */
+.logic-tools {
+    margin-left: auto;
+    margin-right: auto;
+}
