@@ -2887,7 +2887,8 @@ html[data-theme="dark"] img.cover-light {
     display: none;
 }
 
-/* Recuadro de herramientas de Logic centrado en la sección */
+/* Recuadros de herramientas de Light y Logic centrados en su sección */
+.light-tools,
 .logic-tools {
     margin-left: auto;
     margin-right: auto;
