@@ -2893,3 +2893,18 @@ html[data-theme="dark"] img.cover-light {
     margin-left: auto;
     margin-right: auto;
 }
+
+/* Fotos de Acerca de, Light y Logic con las esquinas redondeadas,
+   como las tarjetas y los paneles */
+.about-img,
+.light-img,
+.logic-img {
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.about-img img,
+.light-img img,
+.logic-img img {
+    display: block;
+}
