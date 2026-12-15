@@ -2873,3 +2873,10 @@ img.is-placeholder {
 .project-modal-gallery-grid img.is-placeholder:hover {
     transform: none;
 }
+
+/* Nota pequeña dentro de un proyecto (p. ej. «datos inventados») */
+.project-modal-body p.project-modal-note {
+    font-size: 0.85em;
+    font-style: italic;
+    color: var(--text-muted);
+}
