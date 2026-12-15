@@ -2880,3 +2880,9 @@ img.is-placeholder {
     font-style: italic;
     color: var(--text-muted);
 }
+
+/* Portadas de texto: una versión para cada tema */
+html:not([data-theme="dark"]) img.cover-dark,
+html[data-theme="dark"] img.cover-light {
+    display: none;
+}
