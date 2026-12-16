@@ -2919,83 +2919,87 @@ html[data-theme="dark"] img.cover-light {
     pointer-events: none;
     user-select: none;
     background: none;
-    opacity: 0.1;
+    opacity: 0.12;
+    /* Bordes que se desvanecen: el dibujo se funde con el fondo
+       en vez de acabar en un corte recto. */
+    -webkit-mask-image: radial-gradient(ellipse closest-side, #000 70%, transparent 100%);
+            mask-image: radial-gradient(ellipse closest-side, #000 70%, transparent 100%);
 }
 
 html[data-theme="dark"] .section-sketch {
     filter: invert(1);      /* trazo claro sobre el fondo oscuro */
-    opacity: 0.08;
-}
-
-.sketch-light {
-    top: 560px;
-    left: 2%;
-    width: min(560px, 40vw);
-    transform: rotate(-5deg);
-}
-
-.sketch-logic {
-    top: 560px;
-    right: 2%;
-    width: min(560px, 40vw);
-    transform: rotate(4deg);
+    opacity: 0.09;
 }
 
 .sketch-home {
     top: 50%;
-    right: 4%;
-    width: min(820px, 55vw);
-    transform: translateY(-50%) rotate(-2deg);
+    right: 5%;
+    width: min(880px, 58vw);
+    transform: translateY(-50%) rotate(-7deg);
 }
 
 .sketch-about {
-    bottom: 40px;
-    left: 2%;
-    width: min(460px, 30vw);
-    transform: rotate(-3deg);
-}
-
-.sketch-create {
-    top: 60px;
-    right: 3%;
+    bottom: 50px;
+    left: 3%;
     width: min(500px, 34vw);
-    transform: rotate(3deg);
-    opacity: 0.18;          /* trazo de lápiz más suave que el resto */
-}
-
-html[data-theme="dark"] .sketch-create {
-    opacity: 0.14;
+    transform: rotate(-8deg);
 }
 
 .sketch-about-2 {
-    top: 90px;
+    top: 100px;
+    right: 4%;
+    width: min(440px, 30vw);
+    transform: rotate(9deg);
+}
+
+.sketch-light {
+    top: 580px;
+    left: 3%;
+    width: min(600px, 42vw);
+    transform: rotate(-9deg);
+}
+
+.sketch-light-2 {
+    bottom: -230px;         /* a caballo entre Light y Logic */
+    right: 4%;
+    width: min(470px, 32vw);
+    transform: rotate(8deg);
+}
+
+.sketch-logic {
+    top: 580px;
     right: 3%;
-    width: min(420px, 28vw);
-    transform: rotate(4deg);
+    width: min(600px, 42vw);
+    transform: rotate(8deg);
 }
 
 .sketch-logic-2 {
-    bottom: 80px;
-    left: 3%;
-    width: min(360px, 24vw);
-    transform: rotate(-4deg);
+    bottom: 90px;
+    left: 4%;
+    width: min(380px, 26vw);
+    transform: rotate(-9deg);
+}
+
+.sketch-create {
+    top: 70px;
+    right: 4%;
+    width: min(560px, 38vw);
+    transform: rotate(7deg);
+    opacity: 0.16;          /* trazo de lápiz más suave que el resto */
+}
+
+html[data-theme="dark"] .sketch-create {
+    opacity: 0.13;
 }
 
 /* En Contacto el degradado de fondo (::before) está en z-index 0,
    así que el dibujo va justo encima de él y debajo del contenido. */
 #contact .sketch-contact {
     z-index: 0;
-    top: 60px;
-    left: 4%;
-    width: min(360px, 24vw);
-    transform: rotate(-4deg);
-}
-
-.sketch-light-2 {
-    bottom: 60px;
-    right: 3%;
-    width: min(440px, 30vw);
-    transform: rotate(3deg);
+    top: 70px;
+    left: 5%;
+    width: min(400px, 27vw);
+    transform: rotate(-8deg);
 }
 
 @media (max-width: 768px) {
@@ -3006,29 +3010,29 @@ html[data-theme="dark"] .sketch-create {
         display: none;      /* en móvil, un dibujo por sección */
     }
 
-    .sketch-about,
-    .sketch-create {
-        width: 80vw;
+    .section-sketch {
         opacity: 0.07;
     }
 
     .sketch-home {
-        right: -15%;
-        width: 120vw;
-        opacity: 0.07;
+        right: -12%;
+        width: 100vw;
+    }
+
+    .sketch-about,
+    .sketch-create {
+        width: 70vw;
     }
 
     .sketch-logic {
         top: 10px;
-        left: -10%;
-        width: 90vw;
-        opacity: 0.07;
+        left: -8%;
+        width: 75vw;
     }
 
     .sketch-light {
         top: 10px;
-        right: -10%;
-        width: 90vw;
-        opacity: 0.07;
+        right: -8%;
+        width: 75vw;
     }
 }
