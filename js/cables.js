@@ -605,8 +605,8 @@
     // Nivel objetivo [light, logic] por sección.
     // El footer no aparece aquí: lo gobierna el cue final.
     const LEVELS = {
-        home   : [DIM, DIM],
-        about  : [DIM, DIM],
+        home   : [OFF, OFF],     // al entrar en la web los cables están en gris
+        about  : [OFF, OFF],
         light  : [ON,  OFF],
         logic  : [OFF, ON ],
         create : [ON,  ON ],
@@ -619,8 +619,8 @@
     const TAU_CUE     = 0.3;    // subida mientras viaja la última señal
     const TAU_OFF     = 0.5;    // apagado final tras el destello
 
-    const level  = [DIM, DIM];
-    const target = [DIM, DIM];
+    const level  = [OFF, OFF];
+    const target = [OFF, OFF];
     let blackout       = 0;
     let blackoutTarget = 0;
     let tau            = TAU;
@@ -705,8 +705,8 @@
     // scroll la chispa recorre el cable real (hacia delante al bajar,
     // hacia atrás al subir) con una estela proporcional a la
     // velocidad; parada, solo "respira" (animación CSS de la cabeza).
-    // Su brillo sigue al nivel del cable: tenue en Home/About, intensa
-    // en su sección e invisible si el cable está apagado.
+    // Su brillo sigue al nivel del cable: intensa en
+    // su sección y gris, sin brillo, si el cable está apagado.
     //
     // La estela usa el MISMO trazado que el cable, recortado con
     // stroke-dasharray: sigue exactamente las curvas sin dibujar
@@ -904,17 +904,29 @@
         return level[spark.index] ** 0.75;   // 0.32 (tenue) → 0.43
     }
 
+    const OFF_SPARK = "0.25";   // opacidad de la chispa apagada
+
     function drawSpark(spark, track, brightness) {
-        const opacity = brightness.toFixed(3);
-        if (spark.shown !== opacity) {
-            spark.shown = opacity;
-            spark.group.setAttribute("opacity", opacity);
-            spark.group.setAttribute("visibility", brightness > 0.01 ? "visible" : "hidden");
+        // Cable apagado (y sin cue final): la chispa no desaparece,
+        // se queda sobre el cable como una estrella gris, sin brillo
+        // ni estela, como si estuviera apagada.
+        const off = brightness <= 0.01 && cue.phase === "idle";
+        const shown = off ? "off" : brightness.toFixed(3);
+        if (spark.shown !== shown) {
+            spark.shown = shown;
+            spark.group.classList.toggle("is-off", off);
+            spark.group.setAttribute("opacity", off ? OFF_SPARK : shown);
+            spark.group.setAttribute("visibility", off || brightness > 0.01 ? "visible" : "hidden");
         }
-        if (brightness <= 0.01) return;
+        if (!off && brightness <= 0.01) return;
 
         const [x, y] = pointAt(track, spark.pos);
         spark.head.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+
+        if (off) {
+            spark.trail.forEach(({ path }) => { path.style.visibility = "hidden"; });
+            return;
+        }
 
         spark.trail.forEach(({ path, share }) => {
             const len = spark.trailLen * share;
