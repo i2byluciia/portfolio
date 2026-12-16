@@ -2941,7 +2941,18 @@ html[data-theme="dark"] .section-sketch {
     transform: rotate(4deg);
 }
 
+.sketch-light-2 {
+    bottom: 60px;
+    right: 3%;
+    width: min(440px, 30vw);
+    transform: rotate(3deg);
+}
+
 @media (max-width: 768px) {
+    .sketch-light-2 {
+        display: none;      /* en móvil, un dibujo por sección */
+    }
+
     .sketch-logic {
         top: 10px;
         left: -10%;
