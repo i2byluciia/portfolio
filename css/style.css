@@ -3118,6 +3118,29 @@ html[data-theme="dark"] .sketch-create {
     opacity: 0.13;
 }
 
+/* Huecos entre secciones: cuelgan del final de su sección hacia la
+   siguiente (Create no baja tanto: el fondo de Contacto lo taparía) */
+.sketch-about-3 {
+    bottom: -190px;
+    right: 9%;
+    width: min(520px, 36vw);
+    transform: rotate(-4deg);
+}
+
+.sketch-logic-3 {
+    bottom: -200px;
+    right: 7%;
+    width: min(340px, 23vw);
+    transform: rotate(6deg);
+}
+
+.sketch-create-2 {
+    bottom: -30px;
+    right: 5%;
+    width: min(380px, 26vw);
+    transform: rotate(-6deg);
+}
+
 /* En Contacto el degradado de fondo (::before) está en z-index 0,
    así que el dibujo va justo encima de él y debajo del contenido. */
 #contact .sketch-contact {
@@ -3131,7 +3154,10 @@ html[data-theme="dark"] .sketch-create {
 @media (max-width: 768px) {
     .sketch-light-2,
     .sketch-about-2,
+    .sketch-about-3,
     .sketch-logic-2,
+    .sketch-logic-3,
+    .sketch-create-2,
     #contact .sketch-contact {
         display: none;      /* en móvil, un dibujo por sección */
     }
