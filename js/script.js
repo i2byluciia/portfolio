@@ -412,7 +412,8 @@
 // SECCIÓN ACTIVA
 // ---------------------------------------------------------
 // Una sola fuente de verdad para "en qué sección estoy":
-// la sección que cruza la línea central de la pantalla.
+// la última sección que ha cruzado la línea central de la pantalla
+// (o la última de todas al llegar al final de la página).
 // Publica el resultado en <html data-section>, marca el punto
 // de navegación (aria-current) y avisa con el evento
 // "i2:section" (lo usa js/cables.js).
@@ -448,27 +449,110 @@
 
     if (!sections.length) return;
 
-    if (!("IntersectionObserver" in window)) {
-        activate(sections[0].id);
-        return;
+    // Activa la última sección cuyo borde superior ya ha cruzado la
+    // línea central de la pantalla. Así no hay huecos (secciones
+    // cortas, márgenes entre ellas) y, al llegar al final de la
+    // página, se marca siempre la última (Contacto), aunque la línea
+    // central no llegue a entrar en ella.
+    function pick() {
+        const line = window.innerHeight * 0.5;
+        const doc = document.documentElement;
+        const atBottom = window.scrollY + window.innerHeight >= doc.scrollHeight - 4;
+        if (atBottom) return sections[sections.length - 1];
+
+        let active = sections[0];
+        sections.forEach(section => {
+            if (section.getBoundingClientRect().top <= line) active = section;
+        });
+        return active;
     }
 
-    // Banda fina en el centro de la pantalla. Si dos secciones la
-    // tocan a la vez (justo en el borde), manda la de más abajo:
-    // es la que ya ha cruzado la línea.
-    const crossing = new Set();
-
-    const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) crossing.add(entry.target);
-            else crossing.delete(entry.target);
+    let queued = false;
+    function update() {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(() => {
+            queued = false;
+            activate(pick().id);
         });
+    }
 
-        const active = sections.filter(section => crossing.has(section)).pop();
-        if (active) activate(active.id);
-    }, { rootMargin: "-50% 0px -49% 0px" });
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    window.addEventListener("load", update);
+    activate(pick().id);
 
-    sections.forEach(section => observer.observe(section));
+})();
+
+
+// =========================================================
+// MENÚ PARA MÓVIL
+// ---------------------------------------------------------
+// En móvil (≤ 768 px) la lista de secciones se abre a pantalla
+// completa con el botón ☰ (ver style.css). Cierra con ✕, con
+// Escape o al elegir una sección; mientras está abierto, la página
+// de fondo no se desplaza.
+// =========================================================
+
+(() => {
+
+    const root = document.documentElement;
+    const button = document.getElementById("menu-toggle");
+    const nav = document.getElementById("site-nav");
+    if (!button || !nav) return;
+
+    const mobile = window.matchMedia("(max-width: 768px)");
+    const links = [...nav.querySelectorAll("a")];
+
+    function isOpen() {
+        return button.getAttribute("aria-expanded") === "true";
+    }
+
+    function setOpen(open, { focus = true } = {}) {
+        root.classList.toggle("menu-open", open);
+        button.setAttribute("aria-expanded", String(open));
+        button.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+        if (focus) (open ? links[0] : button)?.focus({ preventScroll: true });
+    }
+
+    button.addEventListener("click", () => setOpen(!isOpen()));
+
+    // Al elegir una sección el menú se cierra antes de que el
+    // navegador salte al enlace (ya sin el bloqueo de scroll)
+    links.forEach(link => {
+        link.addEventListener("click", () => {
+            if (isOpen()) setOpen(false, { focus: false });
+        });
+    });
+
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && isOpen()) setOpen(false);
+    });
+
+    // Con el menú abierto, Tab no sale de él (enlaces y botón ✕)
+    nav.addEventListener("keydown", event => {
+        if (event.key !== "Tab" || !isOpen()) return;
+        const last = links[links.length - 1];
+        if (event.shiftKey && document.activeElement === links[0]) {
+            event.preventDefault();
+            button.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            button.focus();
+        }
+    });
+
+    button.addEventListener("keydown", event => {
+        if (event.key !== "Tab" || !isOpen()) return;
+        event.preventDefault();
+        (event.shiftKey ? links[links.length - 1] : links[0]).focus();
+    });
+
+    // Al pasar a escritorio (girar la tableta, ensanchar la ventana)
+    // el menú se cierra y vuelven los puntos
+    mobile.addEventListener("change", () => {
+        if (!mobile.matches && isOpen()) setOpen(false, { focus: false });
+    });
 
 })();
 

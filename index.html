@@ -8,7 +8,7 @@
     <meta name="theme-color" content="#F5F1E8">
 
     <title>Lucía Campos Flores · Light · Logic · Create</title>
-    <meta name="description" content="Portfolio de Lucía Campos Flores: técnica de iluminación y sonido en teatro, y técnica de sistemas (ASIR) especializada en bases de datos.">
+    <meta name="description" content="Portfolio de Lucía Campos Flores: técnica de iluminación en teatro, y técnica de sistemas (ASIR) especializada en bases de datos.">
     <meta name="author" content="Lucía Campos Flores">
     <link rel="canonical" href="https://luciacamposflores.es/">
 
@@ -17,7 +17,7 @@
     <meta property="og:locale" content="es_ES">
     <meta property="og:url" content="https://luciacamposflores.es/">
     <meta property="og:title" content="Lucía Campos Flores · Light · Logic · Create">
-    <meta property="og:description" content="Iluminación y sonido en teatro · Sistemas y bases de datos">
+    <meta property="og:description" content="Iluminación en teatro · Sistemas y bases de datos">
     <meta property="og:image" content="https://luciacamposflores.es/assets/img/og-image.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -49,7 +49,7 @@
 
     <!-- ?v=… : cambia el valor al publicar para que el navegador no
          mezcle un CSS antiguo en caché con un JS nuevo (o al revés) -->
-    <link rel="stylesheet" href="css/style.css?v=20261216-24">
+    <link rel="stylesheet" href="css/style.css?v=20261216-26">
 </head>
 
 <body>
@@ -60,11 +60,11 @@
 
     <header>
 
-        <a href="#home" class="logo">
+        <a href="#home" class="logo" aria-label="i² by Luciia, ir al inicio">
             <span>i<sup>2</sup></span>
         </a>
 
-        <nav>
+        <nav id="site-nav" aria-label="Secciones">
             <ul>
 
                 <li>
@@ -119,6 +119,23 @@
                 <path class="bulb-glass" d="M12 5a5 5 0 0 0-3 9c.5.4.8 1 .9 1.6V17h4.2v-1.4c.1-.6.4-1.2.9-1.6A5 5 0 0 0 12 5z"></path>
                 <path class="bulb-filament" d="M10.6 14 12 12.3l1.4 1.7"></path>
                 <path class="bulb-base" d="M10 19.5h4M10.7 21.8h2.6"></path>
+            </svg>
+
+        </button>
+
+        <!-- Menú para móvil: abre las secciones a pantalla completa
+             (en escritorio se usan los puntos de la derecha) -->
+        <button type="button"
+                id="menu-toggle"
+                class="menu-toggle"
+                aria-controls="site-nav"
+                aria-expanded="false"
+                aria-label="Abrir menú">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path class="menu-line menu-line-1" d="M5 7.5h14"></path>
+                <path class="menu-line menu-line-2" d="M5 12h14"></path>
+                <path class="menu-line menu-line-3" d="M5 16.5h14"></path>
             </svg>
 
         </button>
@@ -351,11 +368,19 @@
 
         <section id="home">
 
-            <!-- Dibujo a lápiz de fondo: plano de luces de un concierto (truss, pantalla, contras) -->
-            <img class="section-sketch sketch-home"
-                 src="assets/img/sketches/plano-concierto.webp"
-                 alt=""
-                 aria-hidden="true">
+            <!-- Dibujos a lápiz de fondo. Inicio: un solo dibujo, en la zona libre bajo el subtítulo. No añadir más.
+                 Para añadir uno: <img class="section-sketch sketch-…" src="….svg" alt="">
+                 dentro de este bloque y su posición en style.css (DIBUJOS A LÁPIZ).
+                 Sirven igual .webp o .svg (en negro: el tema oscuro los invierte). -->
+            <div class="section-sketches" aria-hidden="true">
+
+                <!-- Plano de luces de un concierto (truss, pantalla, contras) -->
+                <img class="section-sketch sketch-home"
+                     src="assets/img/sketches/plano-concierto.webp"
+                     alt="">
+
+            </div>
+
 
             <h1>
                 Light · Logic · Create
@@ -366,8 +391,14 @@
             </p>
 
             <p class="home-role">
-                Técnica de iluminación y sonido · Sistemas y bases de datos
+                <span>Técnica de iluminación ·</span> <span>Sistemas y bases de datos</span>
             </p>
+
+            <a href="#about" class="home-next" aria-label="Bajar a Acerca de">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M12 5v13M6.5 12.5 12 18l5.5-5.5"></path>
+                </svg>
+            </a>
 
         </section>
 
@@ -379,18 +410,26 @@
 
         <section id="about">
 
-            <img class="section-sketch sketch-about-2"
-                 src="assets/img/sketches/er-viviendas.webp"
-                 alt=""
-                 aria-hidden="true"
-                 loading="lazy">
+            <!-- Dibujos a lápiz de fondo. Acerca de: luz y datos, un dibujo de cada.
+                 Para añadir uno: <img class="section-sketch sketch-…" src="….svg" alt="">
+                 dentro de este bloque y su posición en style.css (DIBUJOS A LÁPIZ).
+                 Sirven igual .webp o .svg (en negro: el tema oscuro los invierte). -->
+            <div class="section-sketches" aria-hidden="true">
 
-            <!-- Dibujo a lápiz de fondo: plano de medidas de un escenario (truss, pantalla, practicables) -->
-            <img class="section-sketch sketch-about"
-                 src="assets/img/sketches/plano-escenario-medidas.webp"
-                 alt=""
-                 aria-hidden="true"
-                 loading="lazy">
+                <!-- Plano de medidas de un escenario (truss, pantalla, practicables) -->
+                <img class="section-sketch sketch-about"
+                     src="assets/img/sketches/plano-escenario-medidas.webp"
+                     alt=""
+                     loading="lazy">
+
+                <!-- Diagrama entidad-relación (viviendas, municipios, habitantes) -->
+                <img class="section-sketch sketch-about-2"
+                     src="assets/img/sketches/er-viviendas.webp"
+                     alt=""
+                     loading="lazy">
+
+            </div>
+
 
             <div class="about-content">
 
@@ -460,19 +499,26 @@
 
         <section id="light">
 
-            <!-- Dibujo a lápiz de fondo: plano de luces de La Herencia (Teatros Luchana, 2-nov-24) -->
-            <img class="section-sketch sketch-light"
-                 src="assets/img/sketches/plano-la-herencia.webp?v=2"
-                 alt=""
-                 aria-hidden="true"
-                 loading="lazy">
+            <!-- Dibujos a lápiz de fondo. Light: planos de luces.
+                 Para añadir uno: <img class="section-sketch sketch-…" src="….svg" alt="">
+                 dentro de este bloque y su posición en style.css (DIBUJOS A LÁPIZ).
+                 Sirven igual .webp o .svg (en negro: el tema oscuro los invierte). -->
+            <div class="section-sketches" aria-hidden="true">
 
-            <!-- Dibujo a lápiz de fondo: plano de escena con la cama y los focos -->
-            <img class="section-sketch sketch-light-2"
-                 src="assets/img/sketches/plano-entrevista.webp"
-                 alt=""
-                 aria-hidden="true"
-                 loading="lazy">
+                <!-- Plano de luces de La Herencia -->
+                <img class="section-sketch sketch-light"
+                     src="assets/img/sketches/plano-la-herencia.webp?v=2"
+                     alt=""
+                     loading="lazy">
+
+                <!-- Plano de luces de una entrevista (hueco entre «Mis trabajos» y «Herramientas») -->
+                <img class="section-sketch sketch-light-2 section-sketch--gap"
+                     src="assets/img/sketches/plano-entrevista.webp"
+                     alt=""
+                     loading="lazy">
+
+            </div>
+
 
             <div class="light-content">
 
@@ -551,7 +597,7 @@
             <div class="light-works">
 
                 <h3>
-                    ¿Quieres ver alguno de mis trabajos?
+                    Funciones en las que he estado
                 </h3>
 
 
@@ -777,18 +823,26 @@
 
         <section id="logic">
 
-            <img class="section-sketch sketch-logic-2"
-                 src="assets/img/sketches/raid.webp"
-                 alt=""
-                 aria-hidden="true"
-                 loading="lazy">
+            <!-- Dibujos a lápiz de fondo. Logic: diagramas entidad-relación o esquemas de red.
+                 Para añadir uno: <img class="section-sketch sketch-…" src="….svg" alt="">
+                 dentro de este bloque y su posición en style.css (DIBUJOS A LÁPIZ).
+                 Sirven igual .webp o .svg (en negro: el tema oscuro los invierte). -->
+            <div class="section-sketches" aria-hidden="true">
 
-            <!-- Dibujo a lápiz de fondo: esquema entidad-relación a mano -->
-            <img class="section-sketch sketch-logic"
-                 src="assets/img/sketches/er-recetas.webp"
-                 alt=""
-                 aria-hidden="true"
-                 loading="lazy">
+                <!-- Diagrama entidad-relación de recetas e ingredientes -->
+                <img class="section-sketch sketch-logic"
+                     src="assets/img/sketches/er-recetas.webp"
+                     alt=""
+                     loading="lazy">
+
+                <!-- Esquemas de RAID 0+1 y RAID 10 (hueco entre «Mis trabajos» y «Herramientas») -->
+                <img class="section-sketch sketch-logic-2 section-sketch--gap"
+                     src="assets/img/sketches/raid.webp"
+                     alt=""
+                     loading="lazy">
+
+            </div>
+
 
             <div class="logic-intro">
 
@@ -868,7 +922,7 @@
             <div class="logic-works">
 
                 <h3>
-                    ¿Quieres ver alguno de mis trabajos?
+                    Lo que he construido
                 </h3>
 
 
@@ -1133,12 +1187,20 @@
 
         <section id="create">
 
-            <!-- Dibujo a lápiz de fondo: plano de luces con pantalla y leyenda de focos -->
-            <img class="section-sketch sketch-create"
-                 src="assets/img/sketches/plano-luz-alrededor.webp"
-                 alt=""
-                 aria-hidden="true"
-                 loading="lazy">
+            <!-- Dibujos a lápiz de fondo. Create: bocetos de proyectos.
+                 Para añadir uno: <img class="section-sketch sketch-…" src="….svg" alt="">
+                 dentro de este bloque y su posición en style.css (DIBUJOS A LÁPIZ).
+                 Sirven igual .webp o .svg (en negro: el tema oscuro los invierte). -->
+            <div class="section-sketches" aria-hidden="true">
+
+                <!-- Esquema de luz alrededor de una persona -->
+                <img class="section-sketch sketch-create"
+                     src="assets/img/sketches/plano-luz-alrededor.webp"
+                     alt=""
+                     loading="lazy">
+
+            </div>
+
 
             <h2>
                 Create
@@ -1173,7 +1235,7 @@
             <div class="create-projects">
 
                 <h3>
-                    ¿Quieres ver alguno de mis trabajos?
+                    Ideas que acabaron en algo
                 </h3>
 
 
@@ -1334,11 +1396,20 @@
 
         <section id="contact">
 
-            <img class="section-sketch sketch-contact"
-                 src="assets/img/sketches/patcheo-dmx.webp"
-                 alt=""
-                 aria-hidden="true"
-                 loading="lazy">
+            <!-- Dibujos a lápiz de fondo. Contacto: apuntes técnicos como textura.
+                 Para añadir uno: <img class="section-sketch sketch-…" src="….svg" alt="">
+                 dentro de este bloque y su posición en style.css (DIBUJOS A LÁPIZ).
+                 Sirven igual .webp o .svg (en negro: el tema oscuro los invierte). -->
+            <div class="section-sketches" aria-hidden="true">
+
+                <!-- Hoja de patcheo DMX -->
+                <img class="section-sketch sketch-contact"
+                     src="assets/img/sketches/patcheo-dmx.webp"
+                     alt=""
+                     loading="lazy">
+
+            </div>
+
 
             <div class="contact-content">
 
@@ -3292,7 +3363,7 @@
     <!-- =========================================================
          SCRIPTS
     ========================================================== -->
-    <script src="js/script.js?v=20261014-20"></script>
+    <script src="js/script.js?v=20261216-1"></script>
     <script src="js/cables.js?v=20261216-6"></script>
 </body>
 </html>
