@@ -2961,7 +2961,7 @@ html[data-theme="dark"] .section-sketch {
 
 .sketch-light-2 {
     bottom: auto;
-    top: 1300px;            /* entre «Mis trabajos» y «Herramientas» */
+    top: 1360px;            /* entre «Mis trabajos» y «Herramientas» */
     right: 4%;
     width: min(470px, 32vw);
     transform: rotate(8deg);
@@ -2975,7 +2975,7 @@ html[data-theme="dark"] .section-sketch {
 }
 
 .sketch-logic-2 {
-    bottom: 90px;
+    top: 1310px;            /* entre «Mis trabajos» y «Herramientas» */
     left: 4%;
     width: min(380px, 26vw);
     transform: rotate(-9deg);
