@@ -2941,6 +2941,56 @@ html[data-theme="dark"] .section-sketch {
     transform: rotate(4deg);
 }
 
+.sketch-home {
+    top: 50%;
+    right: 4%;
+    width: min(820px, 55vw);
+    transform: translateY(-50%) rotate(-2deg);
+}
+
+.sketch-about {
+    bottom: 40px;
+    left: 2%;
+    width: min(460px, 30vw);
+    transform: rotate(-3deg);
+}
+
+.sketch-create {
+    top: 60px;
+    right: 3%;
+    width: min(500px, 34vw);
+    transform: rotate(3deg);
+    opacity: 0.18;          /* trazo de lápiz más suave que el resto */
+}
+
+html[data-theme="dark"] .sketch-create {
+    opacity: 0.14;
+}
+
+.sketch-about-2 {
+    top: 90px;
+    right: 3%;
+    width: min(420px, 28vw);
+    transform: rotate(4deg);
+}
+
+.sketch-logic-2 {
+    bottom: 80px;
+    left: 3%;
+    width: min(360px, 24vw);
+    transform: rotate(-4deg);
+}
+
+/* En Contacto el degradado de fondo (::before) está en z-index 0,
+   así que el dibujo va justo encima de él y debajo del contenido. */
+#contact .sketch-contact {
+    z-index: 0;
+    top: 60px;
+    left: 4%;
+    width: min(360px, 24vw);
+    transform: rotate(-4deg);
+}
+
 .sketch-light-2 {
     bottom: 60px;
     right: 3%;
@@ -2949,8 +2999,23 @@ html[data-theme="dark"] .section-sketch {
 }
 
 @media (max-width: 768px) {
-    .sketch-light-2 {
+    .sketch-light-2,
+    .sketch-about-2,
+    .sketch-logic-2,
+    #contact .sketch-contact {
         display: none;      /* en móvil, un dibujo por sección */
+    }
+
+    .sketch-about,
+    .sketch-create {
+        width: 80vw;
+        opacity: 0.07;
+    }
+
+    .sketch-home {
+        right: -15%;
+        width: 120vw;
+        opacity: 0.07;
     }
 
     .sketch-logic {
