@@ -2908,3 +2908,37 @@ html[data-theme="dark"] img.cover-light {
 .logic-img img {
     display: block;
 }
+
+/* ---------- Dibujos a lápiz de fondo ---------- */
+
+/* Dibujos reales escaneados (trazo negro sobre transparente).
+   Van detrás del contenido de su sección y no se pueden pulsar. */
+.section-sketch {
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    user-select: none;
+    background: none;
+    opacity: 0.1;
+}
+
+html[data-theme="dark"] .section-sketch {
+    filter: invert(1);      /* trazo claro sobre el fondo oscuro */
+    opacity: 0.08;
+}
+
+.sketch-light {
+    top: 560px;
+    left: 2%;
+    width: min(560px, 40vw);
+    transform: rotate(-5deg);
+}
+
+@media (max-width: 768px) {
+    .sketch-light {
+        top: 10px;
+        right: -10%;
+        width: 90vw;
+        opacity: 0.07;
+    }
+}
